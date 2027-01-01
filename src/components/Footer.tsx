@@ -134,6 +134,21 @@ export function Footer() {
             &copy; {year} {SITE_CONFIG.brandName}. All rights reserved.
             {SITE_CONFIG.abn ? ` ABN ${SITE_CONFIG.abn}.` : ""}
           </p>
+          <p>
+            Built by{" "}
+            <a
+              href="https://bizmapper.github.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--gold-mid)",
+                textDecoration: "underline",
+                textUnderlineOffset: 3,
+              }}
+            >
+              BizMapper
+            </a>
+          </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
             <Link href="/privacy-policy/" className="nav-link" style={{ paddingBlock: 0 }}>
               Privacy Policy
