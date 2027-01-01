@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { InstagramIcon, MapPinIcon } from "./Icons";
+import { InstagramIcon, MapPinIcon, PhoneIcon, MailCheckIcon } from "./Icons";
 
 /**
  * Global footer with consistent NAP (Name, Address, Phone/Social),
@@ -110,14 +110,16 @@ export function Footer() {
                 </a>
               </li>
               {SITE_CONFIG.phone && (
-                <li>
+                <li style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <PhoneIcon size={17} className="check-icon" />
                   <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}>
-                    {SITE_CONFIG.phone}
+                    {SITE_CONFIG.phoneDisplay || SITE_CONFIG.phone}
                   </a>
                 </li>
               )}
               {SITE_CONFIG.email && (
-                <li>
+                <li style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <MailCheckIcon size={17} className="check-icon" />
                   <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
                 </li>
               )}

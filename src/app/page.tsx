@@ -15,6 +15,7 @@ import {
   MailCheckIcon,
   MapPinIcon,
   PercentIcon,
+  PhoneIcon,
   RefreshIcon,
   ShieldIcon,
   SparklesIcon,
@@ -189,8 +190,52 @@ export default function HomePage() {
                     {SITE_CONFIG.singleSession.subtitle}
                   </p>
                   <p className="option-card-price">
-                    {formatAud(SITE_CONFIG.singleSession.price)} AUD per session
+                    From $120.00 AUD · 45 / 60 / 90 min
                   </p>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(3, 1fr)",
+                      gap: 8,
+                      marginTop: 12,
+                    }}
+                    aria-label="Single session durations and prices"
+                  >
+                    {SITE_CONFIG.singleSession.durations.map((option) => (
+                      <div
+                        key={option.minutes}
+                        style={{
+                          padding: "8px 6px",
+                          borderRadius: "var(--radius-sm)",
+                          border: "1px solid var(--border-subtle)",
+                          background: "rgba(9, 7, 5, 0.45)",
+                          textAlign: "center",
+                        }}
+                      >
+                        <div
+                          style={{
+                            fontSize: "0.72rem",
+                            color: "var(--text-muted)",
+                            textTransform: "uppercase",
+                            letterSpacing: "0.08em",
+                          }}
+                        >
+                          {option.label}
+                        </div>
+                        <div
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontSize: "1.18rem",
+                            fontWeight: 600,
+                            color: "var(--gold-bright)",
+                            lineHeight: 1.2,
+                          }}
+                        >
+                          ${option.price}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   <ul className="check-list" style={{ marginTop: 14 }}>
                     {SITE_CONFIG.singleSession.features.map((feat) => (
                       <li key={feat}>
@@ -640,6 +685,38 @@ export default function HomePage() {
                     </p>
                   </div>
                 </li>
+
+                {SITE_CONFIG.phone && (
+                  <li className="contact-row">
+                    <span className="contact-icon" aria-hidden="true">
+                      <PhoneIcon />
+                    </span>
+                    <div>
+                      <p className="contact-label">Phone</p>
+                      <p className="contact-value">
+                        <a href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}>
+                          {SITE_CONFIG.phoneDisplay || SITE_CONFIG.phone}
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                )}
+
+                {SITE_CONFIG.email && (
+                  <li className="contact-row">
+                    <span className="contact-icon" aria-hidden="true">
+                      <MailCheckIcon size={18} />
+                    </span>
+                    <div>
+                      <p className="contact-label">Email</p>
+                      <p className="contact-value">
+                        <a href={`mailto:${SITE_CONFIG.email}`}>
+                          {SITE_CONFIG.email}
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                )}
 
                 <li className="contact-row">
                   <span className="contact-icon" aria-hidden="true">

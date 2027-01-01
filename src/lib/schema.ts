@@ -14,8 +14,14 @@ import { SITE_CONFIG } from "./site-config";
  * Verify live output anytime at https://validator.schema.org/
  */
 export function buildHomeSchema() {
-  const { siteUrl, brandName, address, instagramCanonical, serviceAreas } =
-    SITE_CONFIG;
+  const {
+    siteUrl,
+    brandName,
+    address,
+    instagramCanonical,
+    googleBusinessUrl,
+    serviceAreas,
+  } = SITE_CONFIG;
 
   const businessId = `${siteUrl}/#business`;
   const websiteId = `${siteUrl}/#website`;
@@ -64,7 +70,7 @@ export function buildHomeSchema() {
           "@type": "AdministrativeArea",
           name: `${area}, NSW, Australia`,
         })),
-        sameAs: [instagramCanonical],
+        sameAs: [instagramCanonical, googleBusinessUrl].filter(Boolean),
         ...(SITE_CONFIG.phone ? { telephone: SITE_CONFIG.phone } : {}),
         ...(SITE_CONFIG.email ? { email: SITE_CONFIG.email } : {}),
         knowsAbout: [
@@ -78,18 +84,17 @@ export function buildHomeSchema() {
           "@type": "OfferCatalog",
           name: "Massage & Revival Membership Options",
           itemListElement: [
-            {
+            ...SITE_CONFIG.singleSession.durations.map((option) => ({
               "@type": "Offer",
-              name: SITE_CONFIG.singleSession.name,
-              description:
-                "Flexible single full-body deep tissue massage and therapeutic bodywork session with no ongoing commitment.",
-              price: SITE_CONFIG.singleSession.price.toFixed(2),
+              name: `${SITE_CONFIG.singleSession.name} (${option.label})`,
+              description: `Flexible ${option.minutes}-minute full-body deep tissue massage and therapeutic bodywork session with no ongoing commitment.`,
+              price: option.price.toFixed(2),
               priceCurrency: "AUD",
               availability: "https://schema.org/InStock",
               url: `${siteUrl}/#booking`,
               itemOffered: {
                 "@type": "Service",
-                name: "Single Full-Body Deep Tissue Massage",
+                name: `${option.minutes}-Minute Full-Body Deep Tissue Massage`,
                 serviceType: "Men's Deep Tissue Massage",
                 audience: {
                   "@type": "PeopleAudience",
@@ -97,7 +102,7 @@ export function buildHomeSchema() {
                 },
                 provider: { "@id": businessId },
               },
-            },
+            })),
             ...SITE_CONFIG.memberships.map((tier) => ({
               "@type": "Offer",
               name: `${tier.name} (${tier.cadenceLabel})`,

@@ -7,11 +7,18 @@
 - **Core Services**: Full-body deep tissue massage and therapeutic bodywork designed to relieve muscle tension, ease tightness, reduce everyday stress, and support physical recovery from head to toe.
 - **Audience**: Strictly men-only, private, respectful environment.
 - **Location**: Above Barbaros Barbershop, 320 Edgar Street, Condell Park, NSW 2200, Australia (Greater Western Sydney / Canterbury-Bankstown region).
+- **Phone**: +61 478 954 164 (0478 954 164)
+- **Email**: themensrevivalchamber@gmail.com
+- **ABN**: 32 527 406 003 (Individual/Sole Trader, not registered for GST)
 - **Booking**: By appointment only via online booking (Cal.com + Stripe online payments).
 - **Instagram**: https://www.instagram.com/mens_revival_chamber/
+- **Google Business Profile**: https://share.google/3OFXVoD02wPUDRRps
 
 ## Booking Options & Pricing (AUD)
-- **Single Session**: $150.00 per session (flexible booking, no ongoing commitment, paid in advance online).
+- **Single Session** (flexible booking, no ongoing commitment, paid in advance online):
+  - **45 minutes**: $120.00
+  - **60 minutes**: $150.00
+  - **90 minutes**: $220.00
 - **Revival Intensive (Weekly Membership · 10% discount)**: $135.00 per session. $100.00 refundable holding deposit. Initial payment $235.00 (deposit + first session). Automatically charged weekly. Includes dedicated weekly appointment, complimentary 30-min extension every 12 sessions, priority rescheduling, 12-month price protection, and birthday treatment upgrade.
 - **Revival Balance (Fortnightly Membership · 5% discount)**: $142.50 per session. $100.00 refundable holding deposit. Initial payment $242.50 (deposit + first session). Automatically charged fortnightly. Includes dedicated fortnightly appointment, complimentary 15-min extension every 6 sessions, priority rescheduling, 12-month price protection, and birthday treatment upgrade.
 - **Revival Maintenance (Monthly Membership · Exclusive perks)**: $150.00 per session. $100.00 refundable holding deposit. Initial payment $250.00 (deposit + first session). Automatically charged monthly. Includes dedicated monthly appointment, priority rescheduling, 12-month price protection, and birthday treatment upgrade.
@@ -26,8 +33,7 @@
 - [Privacy Policy](https://the-men-revival-chamber.pages.dev/privacy-policy/): How personal, booking, and payment information is handled under Australian Privacy Principles.
 
 ## Pending Live Details (Update before launch)
-- Custom domain URL (if applicable)
-- Exact session duration (e.g., 60 / 90 minutes)
-- Direct phone number & email address
+- Custom domain URL (if moving off https://the-men-revival-chamber.pages.dev)
 - Operating hours / days
-- ABN & practitioner credentials
+- Practitioner credentials (optional)
+- Live Cal.com & Stripe booking links

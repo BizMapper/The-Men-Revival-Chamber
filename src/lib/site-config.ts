@@ -54,6 +54,8 @@ export const SITE_CONFIG = {
   // Clean canonical Instagram handle URL for JSON-LD sameAs and AI citations.
   instagramCanonical: "https://www.instagram.com/mens_revival_chamber/",
   instagramHandle: "@mens_revival_chamber",
+  // Google Business Profile share link (in progress).
+  googleBusinessUrl: "https://share.google/3OFXVoD02wPUDRRps",
 
   /* ------------------------------------------------------------------------
    * 2. LOCATION, CONTACT & PENDING LIVE DETAILS (TODOs)
@@ -82,19 +84,20 @@ export const SITE_CONFIG = {
     "South-West Sydney",
   ],
 
-  // Leave empty until Taj confirms live contact details (UI hides empty links cleanly).
-  // TODO: Add phone number in international format, e.g. "+61 4XX XXX XXX"
-  phone: "",
-  // TODO: Add business email, e.g. "bookings@themensrevivalchamber.com.au"
-  email: "",
-  // TODO: Add privacy contact email (falls back to `email` or Instagram DM if blank)
+  // International format for `tel:` links and JSON-LD `telephone`.
+  phone: "+61 478 954 164",
+  // Local Australian display format for visible UI.
+  phoneDisplay: "0478 954 164",
+  // Business contact email.
+  email: "themensrevivalchamber@gmail.com",
+  // Optional separate privacy email (falls back to `email` when blank).
   privacyEmail: "",
   // TODO: Add exact opening days/hours, e.g. "Mon–Sat, by appointment only"
   openingHoursText: "Strictly by appointment only",
-  // TODO: Add session duration once confirmed, e.g. "60-minute" or "90-minute"
-  sessionDurationLabel: "Full-body session",
-  // TODO: Add Australian Business Number once ready
-  abn: "",
+  // Standard full-body session duration (membership base rate).
+  sessionDurationLabel: "60-minute full-body session",
+  // Australian Business Number (Individual/Sole Trader, not registered for GST).
+  abn: "32 527 406 003",
 
   /* ------------------------------------------------------------------------
    * 3. BOOKING & PAYMENTS — CAL.COM + STRIPE INTEGRATION
@@ -145,13 +148,17 @@ export const SITE_CONFIG = {
   singleSession: {
     name: "Single Session",
     subtitle: "Flexible bookings · No ongoing commitment",
-    // Inferred base rate matching the membership cards ($135 = 10% off $150; $142.50 = 5% off $150).
-    // TODO: Confirm base single-session price & duration (e.g. 60 / 90 min).
+    // Standard 60-min base rate matching the membership cards ($135 = 10% off $150; $142.50 = 5% off $150).
     price: 150,
+    durations: [
+      { label: "45 min", minutes: 45, price: 120 },
+      { label: "60 min", minutes: 60, price: 150 },
+      { label: "90 min", minutes: 90, price: 220 },
+    ],
     features: [
+      "Choose 45, 60, or 90 minutes to suit your body",
       "Book any available time slot online",
       "Pay in advance to secure your session",
-      "Ideal for casual or as-needed treatments",
       "24-hour free reschedule cancellation policy applies",
     ],
     ctaLabel: "Book a Single Session",
@@ -343,7 +350,7 @@ export const SITE_CONFIG = {
     {
       question: "How much does a session or Revival Membership cost?",
       answer:
-        "A Single Session is $150 AUD with no ongoing commitment. Membership options include Revival Intensive (Weekly, 10% off at $135/session), Revival Balance (Fortnightly, 5% off at $142.50/session), and Revival Maintenance (Monthly at $150/session with exclusive perks). Memberships require a $100 refundable holding deposit plus your first session upfront.",
+        "Single Sessions are $120 (45 min), $150 (60 min), or $220 (90 min) AUD with no ongoing commitment. Membership options (based on the 60-min session) are Revival Intensive ($135/session weekly, 10% off), Revival Balance ($142.50/session fortnightly, 5% off), and Revival Maintenance ($150/session monthly with exclusive perks), plus a $100 refundable holding deposit.",
     },
     {
       question: "How does the $100 refundable holding deposit work?",
