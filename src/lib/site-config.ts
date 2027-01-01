@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
 
   // TODO: Replace with your custom domain (e.g. "https://themensrevivalchamber.com.au")
   // once connected on Cloudflare Pages. Also update robots.txt, sitemap.xml, llms.txt, ai.txt.
-  siteUrl: "https://the-mens-revival-chamber.github.io",
+  siteUrl: "https://the-men-revival-chamber.pages.dev",
 
   // Instagram URL supplied by the client (exact link preserves QR attribution).
   instagramUrl:

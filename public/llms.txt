@@ -22,8 +22,8 @@
 - **Membership clients**: Cancellation fees may be deducted from the $100 refundable holding deposit, which must be replenished to maintain your reserved appointment slot.
 
 ## Key Pages
-- [Home & Booking](https://the-mens-revival-chamber.github.io/): Services, membership tiers, how it works, policy, FAQ, and online booking.
-- [Privacy Policy](https://the-mens-revival-chamber.github.io/privacy-policy/): How personal, booking, and payment information is handled under Australian Privacy Principles.
+- [Home & Booking](https://the-men-revival-chamber.pages.dev/): Services, membership tiers, how it works, policy, FAQ, and online booking.
+- [Privacy Policy](https://the-men-revival-chamber.pages.dev/privacy-policy/): How personal, booking, and payment information is handled under Australian Privacy Principles.
 
 ## Pending Live Details (Update before launch)
 - Custom domain URL (if applicable)

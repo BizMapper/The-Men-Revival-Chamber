@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://the-mens-revival-chamber.github.io/sitemap.xml
+Sitemap: https://the-men-revival-chamber.pages.dev/sitemap.xml
