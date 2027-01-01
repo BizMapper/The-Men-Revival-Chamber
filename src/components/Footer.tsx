@@ -136,19 +136,30 @@ export function Footer() {
             &copy; {year} {SITE_CONFIG.brandName}. All rights reserved.
             {SITE_CONFIG.abn ? ` ABN ${SITE_CONFIG.abn}.` : ""}
           </p>
-          <p>
-            Built by{" "}
+          <p
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <span>Built by</span>
             <a
               href="https://bizmapper.github.io"
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                color: "var(--gold-mid)",
-                textDecoration: "underline",
-                textUnderlineOffset: 3,
-              }}
+              aria-label="BizMapper"
+              style={{ display: "inline-flex", alignItems: "center" }}
             >
-              BizMapper
+              <img
+                src="/images/bizmapper-logo.webp"
+                alt="BizMapper"
+                width={85}
+                height={22}
+                loading="lazy"
+                decoding="async"
+                style={{ display: "block", width: 85, height: 22 }}
+              />
             </a>
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
