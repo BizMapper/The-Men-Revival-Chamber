@@ -5,7 +5,7 @@ import { InstagramIcon, MapPinIcon } from "./Icons";
 
 /**
  * Global footer with consistent NAP (Name, Address, Phone/Social),
- * quick links, Privacy Policy, and AI discovery pointers.
+ * quick links, and Privacy Policy.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -153,12 +153,6 @@ export function Footer() {
             <Link href="/privacy-policy/" className="nav-link" style={{ paddingBlock: 0 }}>
               Privacy Policy
             </Link>
-            <a href="/sitemap.xml" className="nav-link" style={{ paddingBlock: 0 }}>
-              Sitemap
-            </a>
-            <a href="/llms.txt" className="nav-link" style={{ paddingBlock: 0 }}>
-              llms.txt
-            </a>
           </div>
         </div>
       </div>
