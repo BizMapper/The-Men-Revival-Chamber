@@ -54,8 +54,8 @@ export const SITE_CONFIG = {
   // Clean canonical Instagram handle URL for JSON-LD sameAs and AI citations.
   instagramCanonical: "https://www.instagram.com/mens_revival_chamber/",
   instagramHandle: "@mens_revival_chamber",
-  // Google Business Profile share link (in progress).
-  googleBusinessUrl: "https://share.google/3OFXVoD02wPUDRRps",
+  // Google Business Profile link.
+  googleBusinessUrl: "https://maps.app.goo.gl/wgVu5qzFHpHGwa3w9",
 
   /* ------------------------------------------------------------------------
    * 2. LOCATION, CONTACT & PENDING LIVE DETAILS (TODOs)
@@ -69,8 +69,7 @@ export const SITE_CONFIG = {
     country: "AU",
     countryName: "Australia",
     full: "Above Barbaros Barbershop, 320 Edgar Street, Condell Park, NSW 2200",
-    googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=320+Edgar+Street+Condell+Park+NSW+2200+Australia",
+    googleMapsUrl: "https://maps.app.goo.gl/wgVu5qzFHpHGwa3w9",
   },
   serviceAreas: [
     "Condell Park",
