@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SITE_CONFIG, formatAud } from "@/lib/site-config";
 import type { BookingPlanId } from "./BookingContext";
 import {
@@ -17,8 +17,9 @@ declare global {
     Cal?: {
       (action: string, ...args: unknown[]): void;
       loaded?: boolean;
-      ns?: Record<string, (...args: unknown[]) => void>;
+      ns?: Record<string, ((...args: unknown[]) => void) & { q?: unknown[] }>;
       q?: unknown[];
+      config?: { forwardQueryParams?: boolean };
     };
   }
 }
@@ -46,21 +47,29 @@ export function BookingDrawer({
 }: BookingDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const calMountRef = useRef<HTMLDivElement>(null);
+  const [singleMinutes, setSingleMinutes] = useState<number>(60);
 
   // Resolve the selected plan's pricing, Cal.com link, and Stripe Payment Link.
   const membership = SITE_CONFIG.memberships.find((m) => m.id === activePlan);
   const isSingle = activePlan === "single";
+  const selectedDuration =
+    SITE_CONFIG.singleSession.durations.find((d) => d.minutes === singleMinutes) ??
+    SITE_CONFIG.singleSession.durations[1];
 
   const planDetails = isSingle
     ? {
-        id: "single" as const,
-        name: SITE_CONFIG.singleSession.name,
+        id: `single-${selectedDuration.minutes}`,
+        name: `${SITE_CONFIG.singleSession.name} — ${selectedDuration.label}`,
         subtitle: SITE_CONFIG.singleSession.subtitle,
-        priceLabel: `From $120.00 AUD`,
-        priceSub: "45 min $120 · 60 min $150 · 90 min $220",
+        priceLabel: `${formatAud(selectedDuration.price)} AUD`,
+        priceSub: "per session · one-time booking",
         depositNote: "No holding deposit required. Pay in advance to confirm.",
-        calLink: SITE_CONFIG.booking.singleSessionCalLink.trim(),
-        stripeUrl: SITE_CONFIG.booking.singleSessionStripeUrl.trim(),
+        calLink: (
+          selectedDuration.calLink || SITE_CONFIG.booking.singleSessionCalLink
+        ).trim(),
+        stripeUrl: (
+          selectedDuration.stripeUrl || SITE_CONFIG.booking.singleSessionStripeUrl
+        ).trim(),
       }
     : {
         id: membership!.id,
@@ -94,7 +103,7 @@ export function BookingDrawer({
     };
   }, [isOpen, onClose]);
 
-  // On-demand Cal.com embed loader (only fires when `calLink` is configured).
+  // On-demand Cal.com embed loader (uses Cal's official namespace queue stub).
   useEffect(() => {
     if (!isOpen || !planDetails.calLink || !calMountRef.current) return;
 
@@ -102,34 +111,68 @@ export function BookingDrawer({
     mount.innerHTML = "";
     const namespace = `revival-${planDetails.id}`;
     const origin = SITE_CONFIG.booking.calEmbedOrigin;
+    const scriptSrc = `${origin}/embed/embed.js`;
 
-    const initInline = () => {
-      if (!window.Cal) return;
-      window.Cal("init", namespace, { origin });
-      window.Cal.ns?.[namespace]?.("inline", {
-        elementOrSelector: mount,
-        calLink: planDetails.calLink,
-        config: {
-          theme: "dark",
-          layout: "month_view",
-        },
-      });
-      window.Cal.ns?.[namespace]?.("ui", {
-        theme: "dark",
-        styles: { branding: { brandColor: "#d19652" } },
-      });
-    };
-
-    if (!document.getElementById("cal-embed-script")) {
-      const script = document.createElement("script");
-      script.id = "cal-embed-script";
-      script.src = `${origin}/embed/embed.js`;
-      script.async = true;
-      script.onload = initInline;
-      document.head.appendChild(script);
-    } else {
-      initInline();
+    // Bootstrap official Cal queue stub so calls work before or after embed.js loads.
+    if (!window.Cal) {
+      const cal = function (...args: unknown[]) {
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          const script = document.createElement("script");
+          script.id = "cal-embed-script";
+          script.src = scriptSrc;
+          script.async = true;
+          document.head.appendChild(script);
+          cal.loaded = true;
+        }
+        if (args[0] === "init") {
+          const nsName = args[1];
+          const api = function (...nsArgs: unknown[]) {
+            api.q.push(nsArgs);
+          } as ((...nsArgs: unknown[]) => void) & { q: unknown[] };
+          api.q = [];
+          if (typeof nsName === "string") {
+            cal.ns = cal.ns || {};
+            cal.ns[nsName] = cal.ns[nsName] || api;
+            cal.ns[nsName].q = cal.ns[nsName].q || [];
+            cal.ns[nsName].q.push(args);
+            cal.q = cal.q || [];
+            cal.q.push(["initNamespace", nsName]);
+          } else {
+            cal.q = cal.q || [];
+            cal.q.push(args);
+          }
+          return;
+        }
+        cal.q = cal.q || [];
+        cal.q.push(args);
+      } as NonNullable<Window["Cal"]>;
+      window.Cal = cal;
     }
+
+    window.Cal.config = window.Cal.config || {};
+    window.Cal.config.forwardQueryParams = true;
+
+    window.Cal("init", namespace, { origin });
+    window.Cal.ns?.[namespace]?.("inline", {
+      elementOrSelector: mount,
+      calLink: planDetails.calLink,
+      config: {
+        layout: "month_view",
+        theme: "dark",
+        useSlotsViewOnSmallScreen: "true",
+      },
+    });
+    window.Cal.ns?.[namespace]?.("ui", {
+      theme: "dark",
+      hideEventTypeDetails: false,
+      layout: "month_view",
+      cssVarsPerTheme: {
+        light: { "cal-brand": "#d19652" },
+        dark: { "cal-brand": "#d19652" },
+      },
+    });
   }, [isOpen, planDetails.calLink, planDetails.id]);
 
   if (!isOpen) return null;
@@ -200,6 +243,28 @@ export function BookingDrawer({
               </button>
             ))}
           </div>
+
+          {/* Single Session Duration Switcher */}
+          {isSingle && (
+            <div
+              role="group"
+              aria-label="Select single session duration"
+              className="plan-tabs"
+              style={{ marginTop: -6 }}
+            >
+              {SITE_CONFIG.singleSession.durations.map((option) => (
+                <button
+                  key={option.minutes}
+                  type="button"
+                  className="plan-tab"
+                  aria-pressed={selectedDuration.minutes === option.minutes}
+                  onClick={() => setSingleMinutes(option.minutes)}
+                >
+                  {option.label} · ${option.price}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Selected Option Summary */}
           <div className="drawer-summary-card">
@@ -277,6 +342,7 @@ export function BookingDrawer({
           {hasCal ? (
             <div className="drawer-embed-frame">
               <div
+                key={planDetails.id}
                 ref={calMountRef}
                 style={{ width: "100%", minHeight: 360 }}
                 aria-label="Cal.com appointment calendar"

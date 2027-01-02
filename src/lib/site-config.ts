@@ -111,8 +111,8 @@ export const SITE_CONFIG = {
   booking: {
     // Enable Cal.com inline embed script on-demand when a visitor clicks Book.
     calEmbedOrigin: "https://app.cal.com",
-    // TODO: Replace with your live Cal.com event link for single sessions
-    singleSessionCalLink: "",
+    // Live Cal.com event link for single sessions (60 min)
+    singleSessionCalLink: "the-men-s-revival-chamber/single-60",
     // TODO: Replace with your live Stripe Payment Link for a single session
     singleSessionStripeUrl: "",
     // TODO: Replace with your Stripe Customer Portal link for the header "Log In" button
@@ -150,9 +150,27 @@ export const SITE_CONFIG = {
     // Standard 60-min base rate matching the membership cards ($135 = 10% off $150; $142.50 = 5% off $150).
     price: 150,
     durations: [
-      { label: "45 min", minutes: 45, price: 120 },
-      { label: "60 min", minutes: 60, price: 150 },
-      { label: "90 min", minutes: 90, price: 220 },
+      {
+        label: "45 min",
+        minutes: 45,
+        price: 120,
+        calLink: "the-men-s-revival-chamber/single-45",
+        stripeUrl: "",
+      },
+      {
+        label: "60 min",
+        minutes: 60,
+        price: 150,
+        calLink: "the-men-s-revival-chamber/single-60",
+        stripeUrl: "",
+      },
+      {
+        label: "90 min",
+        minutes: 90,
+        price: 220,
+        calLink: "the-men-s-revival-chamber/single-90",
+        stripeUrl: "",
+      },
     ],
     features: [
       "Choose 45, 60, or 90 minutes to suit your body",
@@ -187,8 +205,8 @@ export const SITE_CONFIG = {
         "Birthday treatment upgrade",
       ],
       ctaLabel: "Join Weekly",
-      // TODO: Add live Cal.com & Stripe links
-      calLink: "",
+      calLink: "the-men-s-revival-chamber/revival-weekly",
+      // TODO: Add live Stripe Payment Link
       stripeUrl: "",
     },
     {
@@ -210,8 +228,8 @@ export const SITE_CONFIG = {
         "Birthday treatment upgrade",
       ],
       ctaLabel: "Join Fortnightly",
-      // TODO: Add live Cal.com & Stripe links
-      calLink: "",
+      calLink: "the-men-s-revival-chamber/revival-fortnightly",
+      // TODO: Add live Stripe Payment Link
       stripeUrl: "",
     },
     {
@@ -233,8 +251,8 @@ export const SITE_CONFIG = {
         "Exclusive loyalty rewards & member perks",
       ],
       ctaLabel: "Join Monthly",
-      // TODO: Add live Cal.com & Stripe links
-      calLink: "",
+      calLink: "the-men-s-revival-chamber/revival-monthly",
+      // TODO: Add live Stripe Payment Link
       stripeUrl: "",
     },
   ] satisfies MembershipTier[],
